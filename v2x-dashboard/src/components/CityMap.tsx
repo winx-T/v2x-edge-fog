@@ -261,6 +261,12 @@ function mapLabel(
 // ----------------------------------------------- couche statique : la ville
 
 /** Bâtiments extrudés en 2,5 D (ombre portée, façade sud, toit, fenêtres). */
+interface Lot {
+  x0: number;
+  x1: number;
+  z0: number;
+  z1: number;
+}
 function drawBuildings(
   ctx: CanvasRenderingContext2D,
   P: (x: number, y: number) => Pt,
@@ -269,6 +275,7 @@ function drawBuildings(
   s: number,
   ci: number,
   cj: number,
+  lots: Lot[],
 ) {
   const rng = mulberry32(ci * 977 + cj * 131 + 7);
   const inset = 5; // retrait par rapport au trottoir
@@ -290,6 +297,13 @@ function drawBuildings(
       const bw = cw - gap - mx;
       const bh = ch - gap - my;
       if (bw < 6 || bh < 6) continue;
+      // lot réservé (serveur Fog ou chanfrein d'îlot central, même règle
+      // qu'en 3D) — les tirages aléatoires ci-dessous restent consommés à
+      // l'identique afin de garder la même ville d'un rendu à l'autre ;
+      // seul le dessin est écarté
+      const inLot = lots.some(
+        (l) => bx < l.x1 && bx + bw > l.x0 && by < l.z1 && by + bh > l.z0,
+      );
       const [ax, ay] = P(bx, by);
       const [cx2, cy2] = P(bx + bw, by + bh);
       const X = Math.min(ax, cx2);
@@ -299,30 +313,41 @@ function drawBuildings(
 
       const floors = 1 + ((rng() * 4) | 0); // 1 à 4 étages
       const d = floors * 1.9; // profondeur d'extrusion (px)
+      const wallCol = COL.wall[(rng() * COL.wall.length) | 0];
+      // fenêtres allumées sur la façade (tirages d'abord, dessin ensuite)
+      const winPts: { x: number; y: number; lit: boolean }[] = [];
+      if (W >= 6.5 && d >= 2) {
+        const winRows = Math.max(1, Math.round(d / 2.8));
+        const winCols = Math.max(1, Math.floor(W / 4.6));
+        for (let wr = 0; wr < winRows; wr++) {
+          for (let wc = 0; wc < winCols; wc++) {
+            winPts.push({
+              x: X + ((wc + 0.5) * W) / winCols - 0.7,
+              y: Y + H + 0.7 + ((wr + 0.4) * d) / winRows,
+              lit: rng() < 0.36,
+            });
+          }
+        }
+      }
+      const roofCol = COL.roofs[(rng() * COL.roofs.length) | 0];
+      const hasAc = W > 11 && H > 9 && rng() < 0.55;
+      if (inLot) continue; // lot réservé (Fog / chanfrein) : reste dégagé
 
       // ombre portée (soleil bas au nord-ouest)
       ctx.fillStyle = "rgba(100,116,139,0.3)";
       rr(ctx, X + 2.4, Y + 2.6, W, H + d, 2);
       ctx.fill();
       // façade sud (extrusion)
-      ctx.fillStyle = COL.wall[(rng() * COL.wall.length) | 0];
+      ctx.fillStyle = wallCol;
       rr(ctx, X, Y, W, H + d, 2);
       ctx.fill();
-      // fenêtres allumées sur la façade (nuit urbaine)
-      if (W >= 6.5 && d >= 2) {
-        const winRows = Math.max(1, Math.round(d / 2.8));
-        const winCols = Math.max(1, Math.floor(W / 4.6));
-        for (let wr = 0; wr < winRows; wr++) {
-          for (let wc = 0; wc < winCols; wc++) {
-            const wx = X + ((wc + 0.5) * W) / winCols - 0.7;
-            const wy = Y + H + 0.7 + ((wr + 0.4) * d) / winRows;
-            ctx.fillStyle = rng() < 0.36 ? COL.winLit : COL.winDark;
-            ctx.fillRect(wx, wy, 1.4, 1.3);
-          }
-        }
+      // fenêtres
+      for (const wp of winPts) {
+        ctx.fillStyle = wp.lit ? COL.winLit : COL.winDark;
+        ctx.fillRect(wp.x, wp.y, 1.4, 1.3);
       }
       // toit
-      ctx.fillStyle = COL.roofs[(rng() * COL.roofs.length) | 0];
+      ctx.fillStyle = roofCol;
       rr(ctx, X, Y, W, H, 2);
       ctx.fill();
       // liseré éclairé côté nord du toit
@@ -330,7 +355,7 @@ function drawBuildings(
       rr(ctx, X, Y, W, Math.max(1.2, H * 0.16), 2);
       ctx.fill();
       // équipement de toit (clim / gaine technique, très discret)
-      if (W > 11 && H > 9 && rng() < 0.55) {
+      if (hasAc) {
         ctx.fillStyle = "rgba(100,116,139,0.22)";
         ctx.fillRect(X + W * 0.62, Y + H * 0.2, Math.max(2, W * 0.16), Math.max(2, H * 0.18));
       }
@@ -525,7 +550,24 @@ function buildStatic(
     ctx.fillRect(Math.min(ex0, ex1), Math.min(ey0, ey1), Math.abs(ex1 - ex0), Math.abs(ey1 - ey0));
   }
 
-  // --- îlots : 4 x 4 cellules de 100 m (trottoir + bâtiments/parc)
+  // --- îlots : 4 x 4 cellules de 100 m (trottoir + bâtiments/parc) ; les
+  // lots des serveurs Fog et les chanfreins des îlots centraux (autour du
+  // rond-point) restent dégagés — même règle que la vue 3D
+  const lots: Lot[] = g.fog.map((f) => ({
+    x0: f.x - 9.5, x1: f.x + 9.5, z0: f.y - 9.5, z1: f.y + 9.5,
+  }));
+  for (const ci of [1, 2]) {
+    for (const cj of [1, 2]) {
+      const bx = ci * 100 + 6;
+      const bz = cj * 100 + 6;
+      lots.push({
+        x0: ci < 2 ? bx + 88 - 26 : bx,
+        x1: ci < 2 ? bx + 88 : bx + 26,
+        z0: cj < 2 ? bz + 88 - 26 : bz,
+        z1: cj < 2 ? bz + 88 : bz + 26,
+      });
+    }
+  }
   for (let i = 0; i < 4; i++) {
     for (let j = 0; j < 4; j++) {
       const x0 = i * 100 + 6;
@@ -544,7 +586,7 @@ function buildStatic(
       ctx.lineWidth = 1;
       ctx.stroke();
       if (PARKS.has(`${i},${j}`)) drawPark(ctx, P, scale, x0, y0, s, i, j);
-      else drawBuildings(ctx, P, x0, y0, s, i, j);
+      else drawBuildings(ctx, P, x0, y0, s, i, j, lots);
     }
   }
 

@@ -34,7 +34,7 @@ const CityMap3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-full w-full items-center justify-center rounded-lg bg-[#0b111e] text-sm text-slate-400">
+      <div className="flex h-full w-full items-center justify-center rounded-lg bg-[#d7e8f7] text-sm text-slate-500">
         Chargement de la ville 3D…
       </div>
     ),
