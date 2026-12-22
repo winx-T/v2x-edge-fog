@@ -5,7 +5,9 @@
  *  - mode LIVE  : lancement réel d'une co-simulation SUMO + YAFS depuis le navigateur.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import {
+  Boxes,
   MapIcon,
   Play,
   RotateCcw,
@@ -26,6 +28,19 @@ import type {
   SimFrame,
 } from "@/lib/types";
 
+// jumeau numérique 3D (Three.js) — chargé à la demande, côté client uniquement
+const CityMap3D = dynamic(
+  () => import("@/components/CityMap3D").then((m) => m.CityMap3D),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full w-full items-center justify-center rounded-lg bg-[#0b111e] text-sm text-slate-400">
+        Chargement de la ville 3D…
+      </div>
+    ),
+  },
+);
+
 const APPS = ["Alert", "Traffic", "HDMap"] as const;
 const APP_META: Record<string, { icon: LucideIcon; deadline: number; unit: string }> = {
   Alert: { icon: Siren, deadline: 20, unit: "ms" },
@@ -45,6 +60,7 @@ export default function TelemetryPage() {
   const [liveAccident, setLiveAccident] = useState(40);
   const [running, setRunning] = useState(false);
   const [wsUrl, setWsUrl] = useState<string | null>(null);
+  const [mapMode, setMapMode] = useState<"2d" | "3d">("3d");
 
   // --- metadonnees ---
   useEffect(() => {
@@ -344,6 +360,31 @@ export default function TelemetryPage() {
                   · {configLabel} · graine {seed}
                 </div>
               </div>
+              {/* Bascule de rendu : plan 2D (canvas) ou jumeau numérique 3D (Three.js) */}
+              <div className="flex shrink-0 items-center gap-1 rounded-lg bg-slate-100 p-1">
+                <button
+                  className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                    mapMode === "2d"
+                      ? "bg-sky-600 text-white shadow-sm"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                  onClick={() => setMapMode("2d")}
+                >
+                  <MapIcon className="h-3.5 w-3.5" aria-hidden />
+                  Plan 2D
+                </button>
+                <button
+                  className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                    mapMode === "3d"
+                      ? "bg-sky-600 text-white shadow-sm"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                  onClick={() => setMapMode("3d")}
+                >
+                  <Boxes className="h-3.5 w-3.5" aria-hidden />
+                  Ville 3D
+                </button>
+              </div>
             </div>
             {/* Légende groupée — une famille de formes par catégorie :
                 points pour les véhicules, segments pour la couleur des routes,
@@ -393,7 +434,11 @@ export default function TelemetryPage() {
             </div>
           </div>
           <div className="aspect-square max-h-[640px] w-full p-2">
-            <CityMap geometry={geometry} frames={running ? frames : null} />
+            {mapMode === "3d" ? (
+              <CityMap3D geometry={geometry} frames={running ? frames : null} />
+            ) : (
+              <CityMap geometry={geometry} frames={running ? frames : null} />
+            )}
           </div>
           {last && (
             <div className="grid grid-cols-4 gap-px border-t border-slate-200 bg-slate-200 text-center">
