@@ -1,0 +1,19 @@
+# Dépendances Python du backend, figées sur l'environnement testé (Python 3.12).
+#
+# ATTENTION :
+#  - sumo-data doit rester EXACTEMENT 1.29.0 : pip résoudrait sinon 1.29.0.1,
+#    qui embarque une libFOX différente de celle attendue par le binaire sumo
+#    (erreur « Could not connect in 1 tries » au lancement d'une run live).
+#  - yafs 3.1.0 n'est PAS sur PyPI : la roue officielle est vendue dans
+#    vendor/ (github.com/acsicuib/YAFS, branche YAFS3.1, commit 98425c1) et
+#    installée par le Dockerfile ; sans Docker :
+#    pip install vendor/yafs-3.1.0-py3-none-any.whl
+
+eclipse-sumo==1.29.0
+sumo-data==1.29.0
+traci==1.29.0
+sumolib==1.29.0
+fastapi==0.168.3
+uvicorn[standard]==0.58.0
+pandas==3.1.2
+pyyaml==6.0.5

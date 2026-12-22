@@ -1,0 +1,36 @@
+# Computing infrastructure simulated in YAFS: Cloud - Fog - RSU (Edge) - vehicles.
+# Units used here (converted to YAFS units in src/yafs_simulation/topology.py):
+#   compute speed in MIPS        (YAFS IPT = instructions per ms = MIPS * 1000)
+#   bandwidth     in Mbit/s      (YAFS BW  = MB per ms           = Mbit/s / 8000)
+#   delay         in ms          (YAFS PR, one-way propagation delay)
+
+tiers:
+  cloud:
+    count: 1
+    mips: 10000        # like the Cloud VM of EdgeCloudSim
+    ram: 40000
+    replicas: 8        # service copies per node (~ cores / VMs)
+  fog:
+    count: 2           # Fog 1 serves RSU 0..6, Fog 2 serves RSU 7..13
+    mips: 4000         # like the Fog VM of EdgeCloudSim
+    ram: 16000
+    replicas: 4
+  rsu:
+    count: 14          # one RSU (Edge node) per road zone
+    mips: 1000         # like the Edge VM of EdgeCloudSim
+    ram: 4000
+    replicas: 2
+  vehicle:
+    mips: 100
+    ram: 1000
+
+links:
+  vehicle_rsu:
+    bandwidth_mbps: 27     # 802.11p max data rate
+    delay_ms: 1
+  rsu_fog:
+    bandwidth_mbps: 1000   # metro fibre
+    delay_ms: 5            # was 15: district server a few km away
+  fog_cloud:
+    bandwidth_mbps: 1000   # was 100: regional backhaul
+    delay_ms: 30           # was 85: Cloud = 5 + 30 = 35 ms one way from the RSU (~70 ms round trip)

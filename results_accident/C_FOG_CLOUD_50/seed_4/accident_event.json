@@ -1,0 +1,204 @@
+{
+  "event_id": "accident-v12-60000",
+  "source_vehicle": "v12",
+  "position_x": 101.6,
+  "position_y": 168.69586908935773,
+  "timestamp_s": 60.0,
+  "gateway_rsu": 7,
+  "radius_m": 300.0,
+  "target_count": 47,
+  "physical": true,
+  "crashed_vehicles": [
+    "v12"
+  ],
+  "injected_messages": [
+    {
+      "id": 7716,
+      "vehicle_node": 18
+    },
+    {
+      "id": 7717,
+      "vehicle_node": 27
+    },
+    {
+      "id": 7718,
+      "vehicle_node": 28
+    },
+    {
+      "id": 7719,
+      "vehicle_node": 29
+    },
+    {
+      "id": 7720,
+      "vehicle_node": 30
+    },
+    {
+      "id": 7721,
+      "vehicle_node": 31
+    },
+    {
+      "id": 7722,
+      "vehicle_node": 32
+    },
+    {
+      "id": 7723,
+      "vehicle_node": 33
+    },
+    {
+      "id": 7724,
+      "vehicle_node": 34
+    },
+    {
+      "id": 7725,
+      "vehicle_node": 35
+    },
+    {
+      "id": 7726,
+      "vehicle_node": 36
+    },
+    {
+      "id": 7727,
+      "vehicle_node": 19
+    },
+    {
+      "id": 7728,
+      "vehicle_node": 37
+    },
+    {
+      "id": 7729,
+      "vehicle_node": 38
+    },
+    {
+      "id": 7730,
+      "vehicle_node": 39
+    },
+    {
+      "id": 7731,
+      "vehicle_node": 40
+    },
+    {
+      "id": 7732,
+      "vehicle_node": 41
+    },
+    {
+      "id": 7733,
+      "vehicle_node": 42
+    },
+    {
+      "id": 7734,
+      "vehicle_node": 43
+    },
+    {
+      "id": 7735,
+      "vehicle_node": 44
+    },
+    {
+      "id": 7736,
+      "vehicle_node": 45
+    },
+    {
+      "id": 7737,
+      "vehicle_node": 46
+    },
+    {
+      "id": 7738,
+      "vehicle_node": 20
+    },
+    {
+      "id": 7739,
+      "vehicle_node": 47
+    },
+    {
+      "id": 7740,
+      "vehicle_node": 48
+    },
+    {
+      "id": 7741,
+      "vehicle_node": 49
+    },
+    {
+      "id": 7742,
+      "vehicle_node": 50
+    },
+    {
+      "id": 7743,
+      "vehicle_node": 51
+    },
+    {
+      "id": 7744,
+      "vehicle_node": 52
+    },
+    {
+      "id": 7745,
+      "vehicle_node": 53
+    },
+    {
+      "id": 7746,
+      "vehicle_node": 54
+    },
+    {
+      "id": 7747,
+      "vehicle_node": 55
+    },
+    {
+      "id": 7748,
+      "vehicle_node": 56
+    },
+    {
+      "id": 7749,
+      "vehicle_node": 21
+    },
+    {
+      "id": 7750,
+      "vehicle_node": 57
+    },
+    {
+      "id": 7751,
+      "vehicle_node": 58
+    },
+    {
+      "id": 7752,
+      "vehicle_node": 59
+    },
+    {
+      "id": 7753,
+      "vehicle_node": 60
+    },
+    {
+      "id": 7754,
+      "vehicle_node": 61
+    },
+    {
+      "id": 7755,
+      "vehicle_node": 62
+    },
+    {
+      "id": 7756,
+      "vehicle_node": 63
+    },
+    {
+      "id": 7757,
+      "vehicle_node": 64
+    },
+    {
+      "id": 7758,
+      "vehicle_node": 65
+    },
+    {
+      "id": 7759,
+      "vehicle_node": 66
+    },
+    {
+      "id": 7760,
+      "vehicle_node": 22
+    },
+    {
+      "id": 7761,
+      "vehicle_node": 23
+    },
+    {
+      "id": 7762,
+      "vehicle_node": 25
+    }
+  ]
+}

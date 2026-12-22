@@ -1,0 +1,13 @@
+# Where each application's service is placed (tier name = "mytag" of the YAFS nodes).
+# A-D : static placements (one tier per app).
+# E    : ADAPTATIVE - a LIST of tiers = the service is deployed on each allowed tier
+#        and AdaptiveSelection routes each request to the instance with the lowest
+#        estimated total delay (propagation + queue wait + service).
+#        Alert : RSU (Edge) avec debordement vers le Fog
+#        Traffic : Fog avec debordement vers le Cloud
+#        HDMap  : Cloud (application tolerante au delai)
+A_CLOUD_ONLY:     {Alert: cloud, Traffic: cloud, HDMap: cloud}
+B_EDGE_CLOUD:     {Alert: rsu,   Traffic: cloud, HDMap: cloud}
+C_FOG_CLOUD:      {Alert: fog,   Traffic: fog,   HDMap: cloud}
+D_EDGE_FOG_CLOUD: {Alert: rsu,   Traffic: fog,   HDMap: cloud}
+E_ADAPTIVE:       {Alert: [rsu, fog], Traffic: [fog, cloud], HDMap: cloud}

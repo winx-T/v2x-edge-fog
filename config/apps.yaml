@@ -1,0 +1,26 @@
+# The V2X applications. Each one runs on every vehicle:
+#   Sensor (vehicle) -> Service (Edge, Fog or Cloud, see architectures.yaml) -> Actuator (vehicle)
+#   instructions_mi : work done by the service per request, in millions of instructions
+#   request_bytes   : size of the request sent by the vehicle
+#   response_bytes  : size of the reply sent back to the vehicle
+#   period_ms       : mean time between two requests of one vehicle (exponential)
+#   deadline_ms     : a reply later than this counts as a failure
+
+Alert:          # collision alert
+  instructions_mi: 5
+  request_bytes: 500
+  response_bytes: 200
+  period_ms: 500
+  deadline_ms: 20         # 3GPP TS 22.185 pre-crash sensing warning
+Traffic:        # traffic optimisation
+  instructions_mi: 200
+  request_bytes: 20000
+  response_bytes: 5000
+  period_ms: 2000
+  deadline_ms: 500
+HDMap:          # HD map update: car reports changes, gets the map tile delta
+  instructions_mi: 1000   # was 2000
+  request_bytes: 50000    # was 3000000
+  response_bytes: 500000  # was 2000000
+  period_ms: 10000
+  deadline_ms: 5000

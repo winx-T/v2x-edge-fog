@@ -1,0 +1,28 @@
+{
+  "name": "v2x-dashboard",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Tableau de bord temps réel V2X Edge/Fog/Cloud (projet Réseaux V2X, Edge et Fog Computing)",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000"
+  },
+  "dependencies": {
+    "echarts": "^5.5.1",
+    "lucide-react": "^1.94.0",
+    "next": "16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.13",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.9.2"
+  }
+}

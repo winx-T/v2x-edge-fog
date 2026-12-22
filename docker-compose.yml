@@ -1,0 +1,10 @@
+# Démarrage en une commande :  docker compose up --build
+# Puis ouvrir http://localhost:3000
+services:
+  v2x:
+    build: .
+    image: v2x-edge-fog
+    container_name: v2x-edge-fog
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

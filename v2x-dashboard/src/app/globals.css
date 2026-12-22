@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f1f5f9;
+  --panel: #ffffff;
+  --border: #e2e8f0;
+  --accent: #0284c7;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: #1e293b;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.nav-link {
+  padding: 0.35rem 0.9rem;
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+  color: #475569;
+}
+.nav-link:hover {
+  color: #0f172a;
+  background: #f1f5f9;
+}
+.nav-link.active {
+  color: #ffffff;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.stat-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+select,
+option {
+  background: #ffffff;
+  color: #1e293b;
+}

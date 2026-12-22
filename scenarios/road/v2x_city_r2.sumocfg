@@ -1,0 +1,17 @@
+<configuration>
+  <input>
+    <net-file value="v2x_city.net.xml"/>
+    <route-files value="v2x_city_r2.rou.xml"/>
+  </input>
+  <time>
+    <begin value="0"/>
+    <end value="400"/>
+    <step-length value="0.5"/>
+  </time>
+  <processing>
+    <time-to-teleport value="120"/>
+  </processing>
+  <report>
+    <no-step-log value="true"/>
+  </report>
+</configuration>

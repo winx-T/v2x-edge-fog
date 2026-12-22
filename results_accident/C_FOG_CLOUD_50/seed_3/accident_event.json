@@ -1,0 +1,152 @@
+{
+  "event_id": "accident-v12-60000",
+  "source_vehicle": "v12",
+  "position_x": -1.6,
+  "position_y": 160.89550219067368,
+  "timestamp_s": 60.0,
+  "gateway_rsu": 3,
+  "radius_m": 300.0,
+  "target_count": 34,
+  "physical": true,
+  "crashed_vehicles": [
+    "v12"
+  ],
+  "injected_messages": [
+    {
+      "id": 7837,
+      "vehicle_node": 27
+    },
+    {
+      "id": 7838,
+      "vehicle_node": 28
+    },
+    {
+      "id": 7839,
+      "vehicle_node": 29
+    },
+    {
+      "id": 7840,
+      "vehicle_node": 30
+    },
+    {
+      "id": 7841,
+      "vehicle_node": 32
+    },
+    {
+      "id": 7842,
+      "vehicle_node": 33
+    },
+    {
+      "id": 7843,
+      "vehicle_node": 34
+    },
+    {
+      "id": 7844,
+      "vehicle_node": 36
+    },
+    {
+      "id": 7845,
+      "vehicle_node": 19
+    },
+    {
+      "id": 7846,
+      "vehicle_node": 40
+    },
+    {
+      "id": 7847,
+      "vehicle_node": 41
+    },
+    {
+      "id": 7848,
+      "vehicle_node": 42
+    },
+    {
+      "id": 7849,
+      "vehicle_node": 43
+    },
+    {
+      "id": 7850,
+      "vehicle_node": 45
+    },
+    {
+      "id": 7851,
+      "vehicle_node": 20
+    },
+    {
+      "id": 7852,
+      "vehicle_node": 47
+    },
+    {
+      "id": 7853,
+      "vehicle_node": 48
+    },
+    {
+      "id": 7854,
+      "vehicle_node": 49
+    },
+    {
+      "id": 7855,
+      "vehicle_node": 51
+    },
+    {
+      "id": 7856,
+      "vehicle_node": 52
+    },
+    {
+      "id": 7857,
+      "vehicle_node": 54
+    },
+    {
+      "id": 7858,
+      "vehicle_node": 56
+    },
+    {
+      "id": 7859,
+      "vehicle_node": 57
+    },
+    {
+      "id": 7860,
+      "vehicle_node": 58
+    },
+    {
+      "id": 7861,
+      "vehicle_node": 59
+    },
+    {
+      "id": 7862,
+      "vehicle_node": 60
+    },
+    {
+      "id": 7863,
+      "vehicle_node": 62
+    },
+    {
+      "id": 7864,
+      "vehicle_node": 63
+    },
+    {
+      "id": 7865,
+      "vehicle_node": 64
+    },
+    {
+      "id": 7866,
+      "vehicle_node": 66
+    },
+    {
+      "id": 7867,
+      "vehicle_node": 22
+    },
+    {
+      "id": 7868,
+      "vehicle_node": 23
+    },
+    {
+      "id": 7869,
+      "vehicle_node": 24
+    },
+    {
+      "id": 7870,
+      "vehicle_node": 26
+    }
+  ]
+}

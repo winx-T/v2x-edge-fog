@@ -1,0 +1,3 @@
+# Same line endings for everyone (Windows and Linux)
+* text=auto
+*.png binary

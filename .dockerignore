@@ -1,0 +1,31 @@
+# Contexte de build : on ne copie explicitement que src/, config/, scenarios/,
+# results/, results_accident/ et v2x-dashboard/out — tout le reste ne sert
+# qu'à réduire le contexte envoyé au daemon Docker.
+
+# Python
+**/__pycache__/
+*.py[cod]
+.venv*/
+*.egg-info/
+.pytest_cache/
+
+# Dashboard : source et caches de build (seul l'export out/ est copié)
+v2x-dashboard/node_modules/
+v2x-dashboard/.next/
+v2x-dashboard/src/
+v2x-dashboard/*.ts
+v2x-dashboard/*.mjs
+v2x-dashboard/*.json
+v2x-dashboard/*.md
+v2x-dashboard/tsconfig.tsbuildinfo
+
+# Sorties d'exécution (régénérées par le mode live dans le conteneur)
+results/raw/live/
+
+# Divers
+.git/
+.gitignore
+.gitattributes
+*.log
+*.zip
+discover/
